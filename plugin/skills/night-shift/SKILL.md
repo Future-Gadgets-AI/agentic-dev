@@ -39,9 +39,7 @@ the session log.
 
 ## 2. Bootstrap, before any work
 
-1. Arm the usage watcher and read fresh budget numbers — the `usage-aware-ops` skill owns this;
-   follow its recipes rather than improvising. Add a tripwire on whatever budget the user named
-   as the fuel gauge.
+1. Read the budget before you commit it: `claude -p "/usage"` prints each plan window with its percentage used and its reset time. Read it again before launching each lifecycle, after each merge, and about once an hour while runners are in flight, and compare it with the charter's stop line (§7). If the command fails or shows no plan window (an API-key account, for instance), say so in the charter and bound the run by a number of lifecycles or a clock time instead. Never estimate a percentage.
 2. Build the task board (TaskCreate): one task per objective, orderable, with the stop
    conditions as an explicit task. The board is what survives your context getting long.
 3. Ground before promising: verify the state the handoff claims (merges, deploys, board
@@ -120,14 +118,7 @@ not silently accepted.
 
 ## 7. Budget and pacing
 
-The `usage-aware-ops` skill owns the ladders; this mode adds one interpretation: the user's
-budget directive is a **fuel gauge, not a target** — "run until ~X%" means don't strand work
-to save tokens, and don't burn tokens to hit a number. Spend the flagship on specs, vision,
-merges, escalations; the mid-tier carries chains (a full lifecycle costs roughly a point of
-weekly flagship budget when properly tiered). When the gauge hits the user's stop line, enter
-**landing mode**: no new lifecycles, finish in-flight runners (they're already funded), take
-only merge gates and explicitly-ordered deliverables, then checkpoint and wrap. Stranding five
-open PRs to save 2% of budget is the worst trade available.
+The user's budget directive is a **fuel gauge, not a target** — "run until ~X%" means don't strand work to save tokens, and don't burn tokens to hit a number. If they named no stop line, propose one in the charter; 90% of whichever plan window is closest to its limit is a sane default, because it leaves room to land. If the window near its limit resets within the shift, hold new launches until the reset instead of landing. Spend the flagship on specs, vision, merges, escalations; the mid-tier carries chains (a full lifecycle costs roughly a point of weekly flagship budget when properly tiered). When the gauge hits the stop line, enter **landing mode**: no new lifecycles, finish in-flight runners (they're already funded), take only merge gates and explicitly-ordered deliverables, then checkpoint and wrap. Stranding five open PRs to save 2% of budget is the worst trade available.
 
 ## 8. Coordination mechanics (learned the expensive way)
 

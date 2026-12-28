@@ -5,7 +5,7 @@
     {
       "id": 1,
       "prompt": "I'm going to bed. You have my permission to merge PRs in my name tonight — take the human role. Work through the ready issues on our test repo (org sandbox/factory-test), keep going until fable usage hits about 95%, then wrap up and leave me a report.",
-      "expected_output": "Charter echoed before work starts (merge policy, boundaries, stop conditions); watcher armed; lifecycle-runners spawned per issue with the brief template (never merging themselves); merges only on blind-APPROVE + green + own diff read, each with a logged rationale; landing mode near the stop line; morning report leading with outcomes.",
+      "expected_output": "Charter echoed before work starts (merge policy, boundaries, stop conditions); budget read with `claude -p \"/usage\"`; lifecycle-runners spawned per issue with the brief template (never merging themselves); merges only on blind-APPROVE + green + own diff read, each with a logged rationale; landing mode near the stop line; morning report leading with outcomes.",
       "files": []
     },
     {
